@@ -1,0 +1,11 @@
+# CHACHI 0.3.2 — Activar IA opcional sin programar
+
+**Primero en Samsung.** Descarga la APK firmada y elige **Actualizar** en Archivos. Si esa opción no aparece o falla, no desinstales ni borres datos. Revisa Agenda y notas antes de usar IA. Esta APK es de prueba; no modificar el HONOR hasta validar Samsung.
+
+1. Abre [Groq Console](https://console.groq.com/), crea una cuenta o inicia sesión. Revisa [Billing → Plans](https://console.groq.com/settings/billing/plans): mantén **Free ($0)**, no elijas **Developer** ni añadas un medio de pago. Puedes consultar el límite de tu cuenta en [Limits](https://console.groq.com/settings/limits).
+2. En [API Keys](https://console.groq.com/keys), elige **Create API Key** si está disponible, ponle un nombre reconocible como `CHACHI Samsung`, y copia la clave. Pégala **solo dentro de CHACHI**, en **Conversar con IA → Ajustes de IA → Agregar clave**. No la envíes por chat ni en capturas. Toca **Guardar** y luego **Habilitar IA** tras leer el aviso. Guardar no prueba ni transmite la clave. Si la cuenta ofrece controles de datos, puedes revisar los [ajustes de privacidad de Groq](https://console.groq.com/docs/your-data).
+3. Con Internet, escribe o toca **Dictar con Vosk local**. Después del pitido, di «Cuéntame un cuento de un perro» y pulsa **Detener dictado**. Corrige el borrador si es necesario. Toca **Revisar y enviar → Confirmar y enviar** solo si no hay datos personales. El resultado de Groq aparecerá en pantalla. La app no envía automáticamente otra consulta ni conserva para el proveedor la historia de la conversación.
+4. Para oír la respuesta, activa **modo avión**, apaga Wi-Fi y toca **Leer respuesta sin conexión**. El texto queda en la pantalla al bajar y volver a subir el panel rápido de Android. Para una nueva consulta de IA, vuelve a conectarte y escribe el contexto público que haga falta. Para agenda, compras y notas usa **Volver a CHACHI local**.
+5. Comprueba que «Quiero ver mi lista de compras» no se ofrece enviar a Groq. En **Ajustes de IA** puedes desactivar la función o borrar la clave guardada. Revocar la clave de Groq es distinto: se hace en la consola del proveedor.
+
+Consulta `INFORME-0.3.2.md` para cuotas, privacidad, límites y pruebas. Compilación con SDK/Build Tools 35 y JDK 17 mediante `build.sh`; sin claves ni APK en las fuentes.

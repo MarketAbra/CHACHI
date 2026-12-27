@@ -1,0 +1,10 @@
+# CHACHI 0.3.3 — una sola conversación, CHACHI decide
+
+**Actualizar primero en Samsung:** desde Archivos, abre la APK y elige Actualizar. Si no aparece esa opción, no desinstales ni borres datos. Verifica primero Agenda y notas. No modificar el HONOR todavía.
+
+1. **Groq, por defecto el principal:** crea cuenta en [Groq Console](https://console.groq.com/), deja [Free $0](https://console.groq.com/settings/billing/plans), sin tarjeta ni Developer, y crea una [API key](https://console.groq.com/keys). En CHACHI abre **Ajustes de IA → Agregar clave · Groq**, pégala solo ahí y confirma que es Free. Si ya guardaste la clave en 0.3.2, vuelve a habilitar Groq para confirmar el plan; no hace falta escribirla otra vez.
+2. **OpenRouter, respaldo opcional:** crea cuenta en [OpenRouter](https://openrouter.ai/), no compres créditos ni actives facturación y crea una [API key de usuario](https://openrouter.ai/settings/keys). En CHACHI abre **Ajustes de IA → Agregar clave · OpenRouter Free** y habilítalo. CHACHI usará solo `openrouter/free`; no queda habilitada ninguna ruta de pago. Puedes cambiar el orden o pausar todos los proveedores desde Ajustes de IA.
+3. Vuelve a la conversación normal. Di «¿Qué tengo mañana?», «Agrega zanahorias a la lista» o «¿Cuándo es mi próxima cita?». No debe aparecer un aviso de enviar a Internet. Para usar IA, con Internet disponible dicta o escribe «Cuéntame un cuento sobre un perro que juega fútbol». Verás la consulta exacta y los proveedores que podrían recibirla. No confirmes si hay información personal.
+4. Si el principal agota su cuota o falla de forma recuperable, CHACHI intenta el respaldo autorizado, si está habilitado. Si ninguno responde, no reenvía indefinidamente y las funciones locales siguen disponibles. Para oír la respuesta externa, activa modo avión, apaga Wi-Fi y toca **Leer respuesta de IA sin conexión**. Los proveedores no tienen notas, audio ni historia del chat.
+
+`INFORME-0.3.3.md` documenta condiciones gratuitas, resultados y pruebas pendientes. Compilación Android 35/Build Tools 35/JDK 17 mediante `build.sh`; el ZIP no incluye APK, clave ni binarios de terceros.

@@ -1,0 +1,15 @@
+32 pruebas JVM del modo IA: privacidad, payload real, formato, cancelación y errores.
+46 pruebas CHACHI primero, política local y respaldo aprobadas.
+Aprobadas 21 comprobaciones de reglas sin red.
+Aprobadas 103 comprobaciones de diálogo local (JVM).
+Aprobadas 90 comprobaciones específicas del parche (JVM).
+40 comprobaciones 0.3.1 aprobadas (intenciones, compras/notas, fechas y política de voz local).
+Aprobadas 5 comprobaciones de arranque y expresiones en JVM.
+ICU4C de host (libicui18n.so.67): 16 patrones compilados y 8 casos aprobados.
+20 pruebas JVM del selector, compuerta de señal, parada y cancelación aprobadas.
+9 pruebas JVM de almacenamiento y validación del modelo aprobadas.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+Compiladas fuentes Java Android, DEX e instrumentación Java; no se genera APK candidata

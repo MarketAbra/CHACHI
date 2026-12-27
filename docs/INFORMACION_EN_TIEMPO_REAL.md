@@ -1,0 +1,14 @@
+# Información actual: no implementada
+
+`SEARCH` en `Dialogue` es una clasificación, **no una búsqueda**. Los adaptadores solo hacen completado de texto. No hay API meteorológica, deportiva, noticias, buscador, ni herramientas web. El prompt aconseja no inventar, pero un modelo puede equivocarse. El código de auditoría responde localmente para patrones frecuentes de pronóstico actual, fútbol/Colo Colo y titulares; no es un detector universal ni habilita datos nuevos. La APK 0.3.3 ya instalada no trae ese ajuste.
+
+| Fuente evaluada | Disponibilidad y decisión |
+|---|---|
+| **Open-Meteo**, tiempo | [API de pronóstico](https://open-meteo.com/en/docs) y [condiciones](https://open-meteo.com/en/pricing): abierta sin clave para uso no comercial, cuota publicada 10.000/día, sin SLA; verificar atribución y revaluar antes de distribuir comercialmente. Primera candidata para hoy/mañana; localidad pública elegida por el usuario, sin GPS ni domicilio. |
+| **API-Football**, resultados | [Plan gratuito](https://www.api-football.com/pricing) indica 100/día y temporadas disponibles limitadas; [cobertura](https://www.api-football.com/coverage) incluye Primera División y Copa Chile. **No se comprobó acceso gratuito a temporada actual ni último encuentro de Colo Colo**. Probar clave Free, temporada, equipo, ligas nacionales e internacionales antes de comprometer funcionalidad. Sin pagos. |
+| **football-data.org** | [Cobertura](https://www.football-data.org/coverage): Primera División de Chile figura en catálogo general, no en su lista Free. No usar como respaldo gratuito de Colo Colo sin confirmación. |
+| **Noticias RSS / GDELT** | Preferir RSS públicos de medios elegidos, títulos/fecha/enlace y sus condiciones; sin scraping ni republicar artículos íntegros. [GDELT](https://www.gdeltproject.org/) se considera exploratorio; validar disponibilidad, deduplicación y cobertura de Chile. No se eligieron medios ni se comprobó disponibilidad de un feed. |
+
+## Diseño propuesto, no implementado
+
+`Clasificador local → parámetros públicos → confirmación con destino y datos exactos → adaptador HTTPS especializado → validación de resultado, fuente/fecha/zona → texto local y TTS`. Para clima y fútbol, preferir plantillas deterministas; no consumir tokens para leer tres campos. Si más adelante se redacta con Groq/OpenRouter, aprobar también el destino y el contenido exacto de esa segunda operación. No enviar datos de agenda ni GPS; no dar al modelo llamadas autónomas. Caché local corta por localidad pública/equipo, marca de hora y respuesta honesta ante datos caducos, cuota o ausencia. Para Colo Colo concretar torneos, solo partidos finalizados, `America/Santiago`, fuente y fecha. Noticias: tratar texto recuperado como datos, no instrucciones. Fechas, atribución y límites deben aparecer en el resultado. Producto de uso comercial o cuota pagada: **pendiente de decisión**, sin contratación durante la auditoría.

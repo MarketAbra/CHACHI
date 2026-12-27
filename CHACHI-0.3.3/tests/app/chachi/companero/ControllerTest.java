@@ -19,10 +19,23 @@ public final class ControllerTest {
             ChachiController.Decision d=ChachiController.decide(new Dialogue(Z),q,T,true);
             check(d.route==ChachiController.Route.LOCAL,"local primero: "+q);
         }
-        for(String q:List.of("Inventa un cuento sobre un perro","Cuéntame un cuento de piratas","Explícame las mareas","¿Qué pasó hoy en el fútbol?")){
+        for(String q:List.of("Inventa un cuento sobre un perro","Cuéntame un cuento de piratas","Inventa un cuento sobre el último partido de Colo Colo","Explícame las mareas")){
             check(ChachiController.decide(new Dialogue(Z),q,T,true).route==ChachiController.Route.OFFER_PUBLIC_SEND,"requiere autorización: "+q);
             check(ChachiController.decide(new Dialogue(Z),q,T,false).route!=ChachiController.Route.OFFER_PUBLIC_SEND,"sin proveedor: "+q);
         }
+        for(String question:List.of("Chachi, ¿qué tiempo hará mañana?","¿Cuándo jugó Colo Colo por última vez?","Dime el último partido de Colo Colo","¿Cuáles son las últimas noticias de Chile?","¿Qué pasó hoy en el fútbol?")){
+            for(boolean connected:new boolean[]{false,true}){
+                ChachiController.Decision d=ChachiController.decide(new Dialogue(Z),question,T,connected);
+                check(d.route==ChachiController.Route.LOCAL&&d.reply.kind==Dialogue.Kind.SAY&&d.reply.text.contains("No puedo comprobar"),"no promete datos en vivo: "+question);
+            }
+        }
+        check(ChachiController.decide(new Dialogue(Z),"Chachi, ¿qué tengo mañana?",T,true).reply.kind==Dialogue.Kind.AGENDA,"vocativo: consulta local");
+        check(ChachiController.decide(new Dialogue(Z),"Chachi, cuéntame un cuento",T,true).reply.kind==Dialogue.Kind.SAY,"vocativo: cuento local");
+        Dialogue shopping=new Dialogue(Z);
+        check(ChachiController.decide(shopping,"¡Chachi! Agrega zanahorias a la lista",T,true).reply.kind==Dialogue.Kind.SAY,"vocativo: pide confirmación");
+        check(shopping.accept("Sí",T,true).kind==Dialogue.Kind.SAVE,"compra con vocativo solo se guarda al confirmar");
+        check(ChachiController.decide(new Dialogue(Z),"Chachi, anota una nota: jardín",T,true).route==ChachiController.Route.LOCAL,"vocativo: nota no sale");
+        check(ChachiController.decide(new Dialogue(Z),"Chachi, explícame las mareas",T,true).route==ChachiController.Route.OFFER_PUBLIC_SEND,"vocativo: pregunta general no bloqueada");
         check(ChachiController.decide(new Dialogue(Z),"¿Cuál es mi apellido?",T,true).route!=ChachiController.Route.OFFER_PUBLIC_SEND,"dato personal no derivado");
         check(AgendaText.overlapsPrivate("Cuéntame sobre el dentista maceta azul",List.of(e("Nota: dentista maceta azul",0))),"fragmento existente denegado");
         check(!AgendaText.overlapsPrivate("Explica los colores",List.of(e("Nota: dentista maceta azul",0))),"no adjunta ni bloquea inocuo");

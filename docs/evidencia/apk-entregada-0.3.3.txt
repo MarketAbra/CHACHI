@@ -1,0 +1,11 @@
+libvosk.so: ELF64 AArch64, 4 PT_LOAD alineados a 16 KB
+libjnidispatch.so: ELF64 AArch64, 2 PT_LOAD alineados a 16 KB
+APK: paquete original, permisos originales más INTERNET optativo, dos ELF ARM64 sin comprimir alineados, modelo intacto y sin referencias al reconocedor general.
+Modelo: ZIP íntegro, huella fijada, 14 archivos y 60.286.598 bytes extraíbles.
+Fuente: sin STT genérico; ruta privada conserva aislamiento; ruta IA solo Vosk y envío explícito a proveedores autorizados, sin acceso a historia o agenda; TTS detrás de modo avión.
+Signer #1 certificate SHA-256 digest: 874de47959b7dc9003e13c55db6a24f93e1d1b6d90033d810e311673b7268bfe
+List of devices attached
+
+Huella del APK entregado:
+502778902080680cd57a86e5148904109db0ae75a387959bd5315d459a29ff3a  /tmp/chachi-033/build/CHACHI-0.3.3-prueba.apk
+50251176 /tmp/chachi-033/build/CHACHI-0.3.3-prueba.apk

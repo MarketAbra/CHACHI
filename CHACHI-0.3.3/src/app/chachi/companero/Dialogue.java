@@ -102,12 +102,14 @@ final class Dialogue {
     private static boolean question(String n){return n.matches("^(?:que|cual(?:es)?|cuando|donde|quien(?:es)?|como|cuant[oa]s?|por que|es cierto|hay|sabes|puedes averiguar)\\b.*");}
     private static boolean agendaQuery(String n){return n.matches(".*\\b(?:que (?:tengo|hay|anote|.* (?:tengo|hay|anote))|cuales son|cuando (?:tengo|es)|a que hora (?:tengo|es)|leeme|muestrame|dime|revisa|consulta|ver|mostrar)\\b.*") && n.matches(".*\\b(?:agenda|compromisos?|citas?|control(?:es)?|recordatorios?|reuniones|reunion|notas?|compras|cumpleanos|onomasticos?)\\b.*") || n.matches("(?:que tengo|que hay|que me toca) (?:para )?(?:hoy|manana|pasado manana|esta semana)");}
     private static boolean unsafePersonal(String n){return n.matches(".*\\b(?:mi (?:control|cita|agenda|lista|compra|reunion|cumpleanos|onomastico|telefono|enfermedad)|mis (?:notas|compras|controles|recordatorios|citas|reuniones|compromisos|medicamentos)|control medico|consulta medica|tengo que comprar|voy a comprar)\\b.*");}
+    // Addressing CHACHI after tapping the mic is not voice activation.
+    private static String withoutVocative(String text){return clean(clean(text).replaceFirst("(?iu)^chachi(?:\\s*[,;:!?¿¡]+\\s*|\\s+)",""));}
     static boolean privateIntent(String raw){
-        String n=key(raw);
+        raw=withoutVocative(raw);String n=key(raw);
         return Local.agenda(n)||unsafePersonal(n)||BUY.matcher(raw).matches()||APPOINT.matcher(raw).matches()||EVENT.matcher(raw).matches()||REMINDER.matcher(raw).find()||NOTE.matcher(raw).matches()||EXPLICIT.matcher(raw).matches()||agendaQuery(n)||localQuery(n)||memoQuery(n)||!shopping(raw).isEmpty();
     }
     Reply accept(String raw,long now,boolean remotePossible){
-        String s=clean(raw),n=key(s);
+        String s=withoutVocative(raw),n=key(s);
         if(n.isEmpty())return say("No entendí el mensaje. ¿Lo puedes intentar otra vez?");
         if(!item.isEmpty() && (now<since || now-since>TTL))drop();
         String products=shopping(s);Matcher note=NOTE.matcher(s);boolean makeNote=note.matches();

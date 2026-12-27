@@ -1,0 +1,11 @@
+Diagnóstico Vosk ES — paquete de prueba privado
+
+Vosk Android 0.3.75 (Alpha Cephei), Apache License 2.0 según su POM de Maven Central.
+JNA 5.18.1, opción Apache License 2.0 (alternativa LGPL 2.1 o posterior), con aviso de libffi.
+Modelo vosk-model-small-es-0.42, Apache License 2.0 según https://alphacephei.com/vosk/models;
+el README original indica Copyright 2022-2050 AC Technologies LLC y se conserva íntegro aquí.
+
+Se adjuntan también avisos de los proyectos nativos identificados en la receta oficial Android de Vosk
+(Kaldi, OpenFst, OpenBLAS, CLAPACK, libf2c) y el aviso de LLVM libc++ como referencia. El AAR no
+incluye un inventario nativo exhaustivo ligado a su compilación; comprobar versiones nativas exactas y
+avisos completos antes de redistribución pública. La demo oficial no se empaqueta ni se usa como base.

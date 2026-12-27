@@ -10,7 +10,7 @@
 | 0.3.1 | Selección Android TTS latina, cambios en parsing y estado al girar; pruebas host, no certificado físico de cada ajuste. Código 6. |
 | 0.3.2 | IA Groq opcional en pantalla separada, confirmación, Vault y lectura manual aislada. Código 7. |
 | 0.3.3 | Control local en conversación principal, ajustes separados y OpenRouter de respaldo; código 8. Baseline exacta [6ff8308](https://github.com/MarketAbra/CHACHI/commit/6ff83084a3975edef9484f674944c1f2ba04a2a5), hija de [d848716](https://github.com/MarketAbra/CHACHI/commit/d84871607a853fc7af65a740bca6b8d6923a80ed). APK histórica intacta. |
-| Auditoría | Fuentes posteriores a 0.3.3: omitir vocativo para clasificación y no ofrecer consulta externa en categorías actuales reconocidas; sin nueva APK, versión, migración, dependencias ni cambios de proveedor. |
+| Auditoría | Fuentes posteriores a 0.3.3: omitir vocativo para clasificación y no ofrecer consulta externa en categorías actuales reconocidas; «qué tengo pendiente» se resuelve como agenda local; sin nueva APK, versión, migración, dependencias ni cambios de proveedor. |
 
 `CHACHI-0.3.3/INFORME-HISTORICO-*.md` documentan pasos anteriores. Las versiones son snapshots históricos, no módulos a compilar juntos. El ZIP original 0.3.3 contiene 68 archivos y SHA-256 `47d78ac42d404ec9c6fda81008e72976f716b2f3c767c37a80672d44099c45b5`; se verificaron los 68 contra GitHub byte a byte. Fuentes completas resguardadas a partir de los ZIP de entrega (sin APK ni dependencias binarias):
 

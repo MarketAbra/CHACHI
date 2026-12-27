@@ -1,5 +1,5 @@
 32 pruebas JVM del modo IA: privacidad, payload real, formato, cancelación y errores.
-46 pruebas CHACHI primero, política local y respaldo aprobadas.
+52 pruebas CHACHI primero, política local y respaldo aprobadas.
 Aprobadas 21 comprobaciones de reglas sin red.
 Aprobadas 103 comprobaciones de diálogo local (JVM).
 Aprobadas 90 comprobaciones específicas del parche (JVM).
@@ -13,3 +13,8 @@ Note: Recompile with -Xlint:deprecation for details.
 warning: [options] bootstrap class path not set in conjunction with -source 8
 1 warning
 Compiladas fuentes Java Android, DEX e instrumentación Java; no se genera APK candidata
+libvosk.so: ELF64 AArch64, 4 PT_LOAD alineados a 16 KB
+libjnidispatch.so: ELF64 AArch64, 2 PT_LOAD alineados a 16 KB
+APK: paquete original, permisos originales más INTERNET optativo, dos ELF ARM64 sin comprimir alineados, modelo intacto y sin referencias al reconocedor general.
+Modelo: ZIP íntegro, huella fijada, 14 archivos y 60.286.598 bytes extraíbles.
+Fuente: sin STT genérico; ruta privada conserva aislamiento; ruta IA solo Vosk y envío explícito a proveedores autorizados, sin acceso a historia o agenda; TTS detrás de modo avión.

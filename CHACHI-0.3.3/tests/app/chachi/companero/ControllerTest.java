@@ -36,6 +36,11 @@ public final class ControllerTest {
         check(shopping.accept("Sí",T,true).kind==Dialogue.Kind.SAVE,"compra con vocativo solo se guarda al confirmar");
         check(ChachiController.decide(new Dialogue(Z),"Chachi, anota una nota: jardín",T,true).route==ChachiController.Route.LOCAL,"vocativo: nota no sale");
         check(ChachiController.decide(new Dialogue(Z),"Chachi, explícame las mareas",T,true).route==ChachiController.Route.OFFER_PUBLIC_SEND,"vocativo: pregunta general no bloqueada");
+        for(String q:List.of("¿Qué tengo pendiente?","Chachi, ¿qué pendientes tengo?","Mis pendientes")){
+            ChachiController.Decision d=ChachiController.decide(new Dialogue(Z),q,T,true);
+            check(d.route==ChachiController.Route.LOCAL&&d.reply.kind==Dialogue.Kind.AGENDA,"pendientes se resuelven en agenda: "+q);
+            check(PublicQuery.reject(q)!=null,"pendientes bloqueados también en el filtro remoto");
+        }
         check(ChachiController.decide(new Dialogue(Z),"¿Cuál es mi apellido?",T,true).route!=ChachiController.Route.OFFER_PUBLIC_SEND,"dato personal no derivado");
         check(AgendaText.overlapsPrivate("Cuéntame sobre el dentista maceta azul",List.of(e("Nota: dentista maceta azul",0))),"fragmento existente denegado");
         check(!AgendaText.overlapsPrivate("Explica los colores",List.of(e("Nota: dentista maceta azul",0))),"no adjunta ni bloquea inocuo");
